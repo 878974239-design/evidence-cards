@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>读图练习｜看得见的两层</title>
+<style>
+:root{--paper:#f4eddd;--ink:#253730;--sub:#506057;--green:#204b39;--line:#d7ccba;--clay:#9a492e;--white:#fffaf0}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1100px;margin:auto;padding:34px 26px}header{border-bottom:1px solid var(--line);margin-bottom:26px;padding-bottom:18px}
+h1,h2,p{margin:0}h1{font:800 clamp(40px,7vw,78px)/1.12 "Songti SC","SimSun",serif;letter-spacing:.04em}h2{font-size:1.25rem;line-height:1.35}
+.kicker{font-size:.78rem;letter-spacing:.15em;color:var(--clay);font-weight:750;margin-bottom:8px}
+.sub{color:var(--sub);margin-top:8px}.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
+.plate{background:#e8e2cd;border:1px solid var(--line);padding:15px;border-radius:20px;overflow:hidden}
+.mode,.chips{display:flex;flex-wrap:wrap;gap:8px}button,input{font:inherit}button{cursor:pointer;border:1px solid #8d998a;background:var(--white);color:var(--ink);padding:7px 13px;min-height:44px;border-radius:8px}button[aria-pressed=true],button.primary{background:var(--green);color:#fff;border-color:var(--green)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #b76a36;outline-offset:3px}
+svg{display:block;width:100%;max-height:380px;margin:auto}.mode + .caption{margin-top:12px}
+.caption{font-size:.83rem;color:var(--sub)}.panel{display:grid;gap:14px;align-content:start}.state{background:var(--white);border:1px solid var(--line);padding:16px;border-radius:14px}
+.pill{font-size:.78rem;font-weight:750;color:var(--clay)}.state p:not(.pill){margin-top:6px}.ask{display:flex;gap:8px}.ask input{min-width:0;width:100%;border:1px solid #8d998a;border-radius:8px;padding:7px 10px;background:var(--white)}.ask button{flex:none}
+#answer{min-height:6em;overflow-wrap:anywhere}details{border-top:1px solid var(--line);padding-top:8px;margin-top:12px}summary{cursor:pointer;font-weight:700}ol{padding-left:22px;margin:8px 0 0}
+.mark{fill:none;stroke:#9a492e;stroke-width:2;stroke-dasharray:5 5;pointer-events:none}.obs{fill:#bda97a;stroke:#5b6048;stroke-width:2}.guess{fill:#d3a87e;stroke:#9a492e;stroke-width:2;stroke-dasharray:5 4}.roof{fill:#705441;stroke:#75482e;stroke-width:2;stroke-dasharray:6 4}.scene-label{font:700 15px system-ui;fill:#394b3c}
+@media(max-width:720px){main{padding:20px 16px}.grid{grid-template-columns:1fr;gap:16px}.plate{padding:10px}header{margin-bottom:16px}}
+#evidence{margin-top:16px}#evidence strong{color:#853e28}.answers{display:grid;gap:7px;margin:12px 0}.answers button{text-align:left;padding:10px 14px}#answer{min-height:105px}#answer b{display:block;margin-bottom:6px}#advance{margin-top:12px}button[aria-pressed=true]{font-weight:650}button:disabled{cursor:default}#upper path.guess{fill:#e7bd91}h2{line-height:1.45}.plate{align-self:start}.source{padding-top:10px;border-top:1px solid var(--line)}.kicker{letter-spacing:2px}
+</style>
+<main>
+ <header><div class="kicker">虚构村落  /  观察练习  01</div><h1>看得见的两层</h1><p class="sub">东塔只剩两层，为什么图上能画出四层？试着给每个判断找到依据。</p></header>
+ <div class="grid">
+  <section class="plate" aria-label="东塔两种状态示意">
+   <div class="mode" aria-label="切换时代"><button id="survey" type="button" aria-pressed="true">看记录</button><button id="history" type="button" aria-pressed="false">叠加推演</button></div>
+   <svg viewBox="0 0 480 360" role="img" aria-labelledby="scene">
+    <title id="scene">东塔观察记录，两层示意</title>
+    <path d="M0 247 Q95 184 166 236 Q250 175 350 238 Q425 194 480 245V360H0Z" fill="#cdd0b3"/>
+    <path d="M0 276 Q150 247 227 263 Q385 238 480 268V360H0Z" fill="#b7bf9b"/>
+    <path d="M37 322L432 322M64 336L412 336" stroke="#e0dfc7" stroke-width="2"/>
+    <path d="M143 301l78-33 132 27-66 34z" fill="#919777" opacity=".54"/>
+    <circle cx="94" cy="102" r="38" fill="#dc8558" opacity=".74"/>
+    <path d="M0 307 Q110 280 290 304 T480 310 V360H0Z" fill="#a5b788"/>
+    <g fill="#5e805d"><path d="M62 290q12-100 29 0M91 275q14-138 27 0M117 289q11-85 22 0M393 299q14-71 26 0"/></g>
+    <path class="obs" d="M176 225h113v79H176zM289 225l47-24v76l-47 27z"/>
+    <path class="obs" d="M176 225l46-24h114l-47 24z" fill="#c1ae83"/>
+    <path d="M176 264h113l47-24" fill="none" stroke="#5b6048" stroke-width="2"/>
+    <path d="M192 237h14v17h-14zM259 237h14v17h-14zM224 303v-14a10 10 0 0 1 20 0v14" fill="#72563e"/>
+    <text x="353" y="267" class="scene-label">记录所见</text>
+    <g id="upper" style="display:none">
+     <path class="guess" d="M176 146h113v79H176zM289 146l47-24v79l-47 24z"/>
+     <path d="M176 185h113l47-24" fill="none" stroke="#9a492e" stroke-width="2" stroke-dasharray="5 4"/>
+     <path class="roof" d="M164 146l45-33 127 9-47 24z"/>
+     <path class="mark" d="M339 160h47"/>
+     <text x="350" y="149" class="scene-label">形态推演</text>
+    </g>
+   </svg>
+   <p class="caption">虚构课堂材料。实线是记录中的楼层，虚线是对外形的推测。</p>
+
+
+   <article class="state" id="evidence"><p class="pill">随图材料 · 本题虚构</p>
+    <p><strong>E01　旧账册</strong>　记载东塔建成时有四层，未画屋顶。</p>
+    <p><strong>E02　观察笔记</strong>　记录时东塔只剩底下两层。西塔只留下基址。</p>
+    <p><strong>E03　绘图说明</strong>　制图人补画了两层和一个坡顶，方便同学比较。</p></article>
+   <p id="detail" class="caption" aria-live="polite"></p>
+  </section>
+  <section class="panel" aria-label="证据选择练习">
+   <article class="state"><p class="pill" id="step"></p><h2 id="prompt"></h2>
+    <div class="answers" id="options"></div>
+    <div class="source" id="answer" role="status"></div>
+    <button type="button" id="advance" class="primary" hidden>下一题 →</button>
+   </article>
+   <p class="caption">能说出依据，比选中答案更重要。可反复切换左图和查看三条材料，刷新后重新开始。</p>
+  </section>
+ </div>
+</main>
+<script>
+const id = x => document.getElementById(x);
+const qs = [
+ ['东塔建成时有几层？',['两层，实线只能看到两层','四层，账册写明了层数','无法知道，楼已经残缺'],1,'E01 记录的是建成时的四层，E02 记录的是后来剩下的两层。这两句话可以同时成立。'],
+ ['东塔的屋顶一定是坡顶吗？',['一定，图中画了坡顶','一定不是，笔记里没提','无法确定，坡顶是补画的'],2,'E03 明说坡顶由制图人补画。E01 没有画屋顶，无法支持或否定坡顶。切换到叠加图，看虚线标在哪里。'],
+ ['西塔建成时也有四层吗？',['资料不足，要找西塔的独立记录','是，两座塔在同一座村里','不是，现场只有基址'],0,'E02 只记载了西塔基址。东塔有四层的证据不能移给西塔，基址也不能说明建成时只有一层。']
+];
+let current=0,hits=0,answered=false;
+function mode(history){
+ id('survey').setAttribute('aria-pressed', String(!history));
+ id('history').setAttribute('aria-pressed', String(history));
+ id('upper').style.display=history?'':'none';
+ id('scene').textContent=history?'四层东塔教学图，顶上两层和屋顶用虚线表示':'东塔笔记图，仅见下方两层';
+ id('detail').textContent=history?'叠加图 · 账册支持四层这个数字，上部的高度和外形仍然未知。':'记录图 · 观察笔记只能说明当时看见了什么。';
+}
+function draw(){
+ answered=false;
+ const [q,opts,key,why]=qs[current];
+ id('step').textContent='选依据  /  '+(current+1)+' OF 3';
+ id('prompt').textContent=q;
+ id('answer').textContent='读完材料，选出证据最充分的一句。';
+ id('options').replaceChildren();id('advance').hidden=true;
+ opts.forEach((text,i)=>{
+  const b=document.createElement('button');
+  b.textContent='ABC'[i]+'　'+text;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{
+   if(answered)return;answered=true;
+   const correct=i===key;if(correct)hits++;
+   b.setAttribute('aria-pressed','true');
+   for(const other of id('options').children)other.disabled=true;
+   const mark=document.createElement('b');
+   mark.textContent=correct?'判断有依据':'再看一下选项 '+'ABC'[key];
+   id('answer').replaceChildren(mark,document.createTextNode(why));
+   id('advance').textContent=current===2?'答对 '+hits+' / 3　再练一次':'下一题 →';
+   id('advance').hidden=false;
+  };
+  id('options').append(b);
+ });
+}
+id('advance').onclick=()=>{
+ if(!answered)return;
+ if(++current===3){current=hits=0;mode(false)}
+ draw();id('options').firstChild.focus();
+};
+id('survey').onclick=()=>mode(false);id('history').onclick=()=>mode(true);
+mode(false);draw();
+</script></html>
